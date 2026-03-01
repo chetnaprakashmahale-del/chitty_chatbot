@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KC Chatbot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1f1c2c, #928dab);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 420px;
+            height: 650px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: rgba(0,0,0,0.3);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Common message style */
+        .message {
+            max-width: 75%;
+            padding: 12px 15px;
+            border-radius: 18px;
+            font-size: 15px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        /* Bot (Left) */
+        .bot {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-bottom-left-radius: 5px;
+        }
+
+        /* User (Right) */
+        .user {
+            align-self: flex-end;
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .chat-input input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .chat-input input[type="submit"] {
+            margin-left: 10px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .chat-input input[type="submit"]:hover {
+            transform: scale(1.05);
+        }
+
+        .footer-msg {
+            text-align: center;
+            color: #eee;
+            font-size: 14px;
+            padding: 5px;
+        }
+    </style>
+
+    <script>
+        function scrollBottom() {
+            let chatbox = document.getElementById("chatbox");
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+    </script>
+
+</head>
+
+<body onload="scrollBottom()">
+
+    <div class="chat-container">
+        
+        <div class="chat-header">
+            🤖 KC Chatbot
+        </div>
+
+        <!-- CHAT AREA -->
+        <div class="chat-box" id="chatbox">
+            {% for message in chat %}
+                {% if message.sender == "user" %}
+                    <div class="message user">
+                        {{ message.text }}
+                    </div>
+                {% else %}
+                    <div class="message bot">
+                        {{ message.text }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- FORM -->
+        <form method="POST" class="chat-input">
+            <input type="text" name="qts" placeholder="Type your message..." required>
+            <input type="submit" value="Send">
+
+            <!-- IMPORTANT: Store chat history -->
+            <input type="hidden" name="chat_data" 
+                   value='{{ chat | tojson | safe }}'>
+        </form>
+
+    </div>
+
+</body>
+</html>
